@@ -134,7 +134,7 @@ public class RequestBodyTest {
 
     @TestCase
     func test_stream() {
-        let reqBody = Stream(ByteArrayStream.fromString("Hello Cangjie!"), 14)
+        let reqBody = Stream(ByteBuffer("Hello Cangjie!".toArray()), 14)
         let ginger = Ginger()
         let resp = ginger.post("http://127.0.0.1:8080/postHeader", body: reqBody)
         match (resp.request) {
@@ -150,7 +150,7 @@ public class RequestBodyTest {
 
     @TestCase
     func test_stream_of() {
-        let reqBody = RequestBody.of(ByteArrayStream.fromString("Hello Cangjie!"), 14)
+        let reqBody = RequestBody.of(ByteBuffer("Hello Cangjie!".toArray()), 14)
         let ginger = Ginger()
         let resp = ginger.post("http://127.0.0.1:8080/postHeader", body: reqBody)
         match (resp.request) {
@@ -166,7 +166,7 @@ public class RequestBodyTest {
 
     @TestCase
     func test_chunked() {
-        let reqBody = Chunked(ByteArrayStream.fromString("Hello Cangjie!"))
+        let reqBody = Chunked(ByteBuffer("Hello Cangjie!".toArray()))
         let ginger = Ginger()
         let resp = ginger.post("http://127.0.0.1:8080/postHeader", body: reqBody)
         match (resp.request) {
@@ -181,7 +181,7 @@ public class RequestBodyTest {
 
     @TestCase
     func test_chunked_of() {
-        let reqBody = RequestBody.of(ByteArrayStream.fromString("Hello Cangjie!"))
+        let reqBody = RequestBody.of(ByteBuffer("Hello Cangjie!".toArray()))
         let ginger = Ginger()
         let resp = ginger.post("http://127.0.0.1:8080/postHeader", body: reqBody)
         match (resp.request) {

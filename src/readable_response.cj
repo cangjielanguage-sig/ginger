@@ -10,6 +10,7 @@ public interface ReadableResponse {
     func readString(): String
     func readBytes(): Array<Byte>
     func readDataModel(): DataModel
+    func readAs<T>(): T where T <: Serializable<T>
 }
 
 extend HttpResponse <: ReadableResponse {
@@ -18,27 +19,18 @@ extend HttpResponse <: ReadableResponse {
     }
 
     public func readBytes(): Array<Byte> {
-        let buffer = Array<Byte>(1024, item: 0)
-        var totalLength = 0
-        let bytes = ArrayList<Byte>()
-        while (true) {
-            let length = this.body.read(buffer)
-            if (length <= 0) {
-                break
-            }
-            totalLength += length
-            bytes.appendAll(buffer[..length])
-        }
-        return bytes.toArray()
+        let byteBuffer = ByteBuffer()
+        copy(this.body, to: byteBuffer)
+        return byteBuffer.bytes()
     }
 
     public func readDataModel(): DataModel {
         let rawString = StringReader(this.body).readToEnd()
-        return rawString |> JsonValue.fromStr |>  DataModel.fromJson
+        return rawString |> JsonValue.fromStr |> DataModel.fromJson
     }
 
     public func readAs<T>(): T where T <: Serializable<T> {
         let rawString = StringReader(this.body).readToEnd()
-        return rawString |> JsonValue.fromStr |>  DataModel.fromJson |> T.deserialize
+        return rawString |> JsonValue.fromStr |> DataModel.fromJson |> T.deserialize
     }
 }

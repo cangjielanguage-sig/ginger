@@ -91,7 +91,7 @@ public class Ginger {
     public func post(url: String, body!: ?RequestBody = None, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         return request(body: body, config: config.setMethod("POST").setUrl(url))
     }
@@ -99,7 +99,7 @@ public class Ginger {
     public func put(url: String, body!: ?RequestBody = None, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         return request(body: body, config: config.setMethod("PUT").setUrl(url))
     }
@@ -115,12 +115,12 @@ public class Ginger {
     public func options(url: String, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         request(config: config.setMethod("OPTIONS").setUrl(url))
     }
 
     public func addInterceptors(interceptors: Array<(GingerContext) -> Unit>): Unit {
-        interceptorChain.appendAll(interceptors)
+        interceptorChain.add(all: interceptors)
     }
 }

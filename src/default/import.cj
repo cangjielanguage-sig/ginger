@@ -28,3 +28,4 @@ public func delete(url: String, config!: RequestConfig = RequestConfig()): HttpR
 public func options(url: String, config!: RequestConfig = RequestConfig()): HttpResponse {
     ginger.options(url, config: config)
 }
+
