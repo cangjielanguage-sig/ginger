@@ -1,7 +1,7 @@
 package ginger
 
-import net.http.*
 import std.collection.*
+import net.http.*
 import std.time.*
 
 public class RequestConfig {

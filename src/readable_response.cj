@@ -1,10 +1,11 @@
 package ginger
 
+import encoding.json.*
 import net.http.*
+import serialization.serialization.*
 import std.io.*
 import std.collection.*
-import encoding.json.*
-import serialization.serialization.*
+
 
 public interface ReadableResponse {
     func readString(): String

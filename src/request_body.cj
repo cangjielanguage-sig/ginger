@@ -1,7 +1,7 @@
 package ginger
 
-import serialization.serialization.*
 import encoding.json.*
+import serialization.serialization.*
 import std.io.*
 
 public enum RequestBody {

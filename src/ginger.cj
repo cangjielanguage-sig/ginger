@@ -1,10 +1,10 @@
 package ginger
 
+import encoding.json.*
 import net.http.*
 import net.tls.*
 import std.collection.*
 import serialization.serialization.*
-import encoding.json.*
 
 public class Ginger {
     protected let interceptorChain: ArrayList<(GingerContext) -> Unit>
