@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.59.6-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 </p>
@@ -67,7 +67,7 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ```shell
 [dependencies]
-  ginger = { git = "https://gitcode.com/Chemxy/ginger.git" }
+  ginger = { git = "https://gitcode.com/Chemxy/ginger.git", branch = "0.59.6" }
 ```
 
 ### 编译构建
@@ -294,7 +294,7 @@ Custom response
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.53.18
+    Cangjie Version: 0.59.6
 
 ## 开源协议
 
