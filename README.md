@@ -15,7 +15,7 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ### 项目特性
 
-- 支持get, post, put, delete, options类型的请求
+- 支持 get, post, put, delete, options 类型的请求
 
 - 支持手动添加请求配置，添加拦截器
 
