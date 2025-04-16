@@ -67,7 +67,7 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ```shell
 [dependencies]
-  ginger = { git = "https://gitcode.com/Chemxy/ginger.git", branch = "0.59.6" }
+  ginger = { git = "https://gitcode.com/Cangjie-SIG/ginger.git", branch = "0.59.6" }
 ```
 
 ### 编译构建
