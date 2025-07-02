@@ -1,7 +1,8 @@
 package ginger
 
+import stdx.encoding.url.*
+import stdx.net.http.*
 import std.collection.*
-import net.http.*
 import std.time.*
 
 public class RequestConfig {
@@ -37,7 +38,7 @@ public class RequestConfig {
         let keySet = newHeaders |> map {p => p[0]} |> collectHashSet
         headers |> forEach {
             p => if (!keySet.contains(p[0])) {
-                newHeaders.append(p)
+                newHeaders.add(p)
             }
         }
         return RequestConfig(timeout: this.timeout, headers: newHeaders, method: this.method, url: this.url,
@@ -89,7 +90,7 @@ public class RequestConfig {
         let keySet = newHeaders |> map {p => p[0]} |> collectHashSet
         newConfig.headers |> forEach {
             p => if (!keySet.contains(p[0])) {
-                newHeaders.append(p)
+                newHeaders.add(p)
             }
         }
         return newHeaders

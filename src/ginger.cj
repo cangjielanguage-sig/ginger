@@ -1,10 +1,11 @@
 package ginger
 
-import encoding.json.*
-import net.http.*
-import net.tls.*
+import stdx.net.http.*
+import stdx.net.tls.*
 import std.collection.*
-import serialization.serialization.*
+import stdx.serialization.serialization.*
+import stdx.encoding.json.*
+import stdx.encoding.url.*
 
 public class Ginger {
     protected let interceptorChain: ArrayList<(GingerContext) -> Unit>
@@ -80,18 +81,30 @@ public class Ginger {
         client.close()
     }
 
-    public func get(url: String, config!: RequestConfig = RequestConfig()): HttpResponse {
+    private func mergrParams(url: String, params: Array<(String, ToString)>): String {
+        let originUrl = URL.parse(url)
+        let form = originUrl.queryForm
+        params |> forEach {p => form.set(p[0], p[1].toString())}
+        originUrl.replace(query: form.toEncodeString()).toString()
+    }
+
+    public func get(url: String, config!: RequestConfig = RequestConfig(), params!: Array<(String, ToString)> = []): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
         }
 
-        return request(config: config.setMethod("GET").setUrl(url))
+        let finalUrl = match (params.size) {
+            case 0 => url
+            case _ => mergrParams(url, params)
+        }
+
+        return request(config: config.setMethod("GET").setUrl(finalUrl))
     }
 
     public func post(url: String, body!: ?RequestBody = None, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         return request(body: body, config: config.setMethod("POST").setUrl(url))
     }
@@ -99,7 +112,7 @@ public class Ginger {
     public func put(url: String, body!: ?RequestBody = None, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         return request(body: body, config: config.setMethod("PUT").setUrl(url))
     }
@@ -115,12 +128,12 @@ public class Ginger {
     public func options(url: String, config!: RequestConfig = RequestConfig()): HttpResponse {
         if (!url.isEmpty() && !config.url.isEmpty()) {
             throw IllegalArgumentException(ParamConflictMessage)
-        } 
+        }
 
         request(config: config.setMethod("OPTIONS").setUrl(url))
     }
 
     public func addInterceptors(interceptors: Array<(GingerContext) -> Unit>): Unit {
-        interceptorChain.appendAll(interceptors)
+        interceptorChain.add(all: interceptors)
     }
 }

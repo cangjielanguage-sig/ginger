@@ -1,8 +1,8 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.53.18"
-  compile-option = ""
+  cjc-version = "1.0.0"
+  compile-option = "-lcrypt32"
   description = "nothing here"
   link-option = ""
   name = "ginger"
@@ -11,3 +11,7 @@
   target-dir = ""
   version = "1.0.0"
   package-configuration = {}
+
+[target.x86_64-w64-mingw32]
+  [target.x86_64-w64-mingw32.bin-dependencies]
+    path-option = ["E:\\Cangjie100\\stdx\\windows_x86_64_llvm\\static\\stdx"]

@@ -1,7 +1,7 @@
 package ginger.default
 
-import ginger.*
-import net.http.*
+import stdx.net.http.*
+public import ginger.*
 
 private let ginger = Ginger()
 
