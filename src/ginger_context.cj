@@ -1,6 +1,6 @@
 package ginger
 
-import net.http.*
+import stdx.net.http.*
 
 public class GingerContext {
     public var response: HttpResponse

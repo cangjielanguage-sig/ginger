@@ -2,12 +2,12 @@ package ginger
 
 import std.regex.*
 
-private let absoluteUrlRegex = Regex(#"^([a-z][a-z\d+\-.]*:)?\/\/"#, RegexOption().ignoreCase())
+private let absoluteUrlRegex = Regex(#"^([a-z][a-z\d+\-.]*:)?\/\/"#, IgnoreCase)
 
 protected func buildFullPath(baseUrl: String, url: String): String {
-    return if (absoluteUrlRegex.matcher(url).find().isSome()) {
+    return if (absoluteUrlRegex.matches(url)) {
         url
     } else {
-        (baseUrl.trimRight("/") + "/" + url.trimLeft("/")).trimRight("/")
+        (baseUrl.trimEnd("/") + "/" + url.trimStart("/")).trimEnd("/")
     }
 }

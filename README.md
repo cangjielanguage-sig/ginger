@@ -4,7 +4,7 @@
 
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
 </p>
@@ -15,7 +15,7 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ### 项目特性
 
-- 支持 get, post, put, delete, options 类型的请求
+- 支持get, post, put, delete, options类型的请求
 
 - 支持手动添加请求配置，添加拦截器
 
@@ -64,6 +64,10 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ## 使用说明
 ### 依赖引入
+
+1. 在系统环境变量中添加`CANGJIE_STDX_PATH`，指向`windows_x86_64_llvm`或`linux_x86_64_llvm`或`linux_aarch64_llvm`的上一级目录。
+
+2. 在`cjpm.toml`中添加如下依赖
 
 ```shell
 [dependencies]
@@ -233,7 +237,7 @@ content-length: 0
 
 ```cangjie
 import ginger.*
-import net.http.*
+import stdx.net.http.*
 
 main(): Int64 {
     let ginger = Ginger()
@@ -263,7 +267,7 @@ Path Error, please check it!
 
 ```cangjie
 import ginger.*
-import net.http.*
+import stdx.net.http.*
 
 main(): Int64 {
     let ginger = Ginger()
@@ -294,7 +298,7 @@ Custom response
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.53.18
+    Cangjie Version: 1.0.0
 
 ## 开源协议
 

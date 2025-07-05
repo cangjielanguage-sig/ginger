@@ -1,11 +1,11 @@
 package ginger.test
 
-import net.http.*
+import stdx.net.http.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import ginger.*
-import serialization.serialization.*
-import encoding.json.*
+import stdx.serialization.serialization.*
+import stdx.encoding.json.*
 
 @Test
 class ReadableResponseTest {

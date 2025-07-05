@@ -1,1 +1,1 @@
-![](https://chemxy-aliyun-image.oss-cn-beijing.aliyuncs.com/ginger-coverage.png)
+![](https://chemxy-aliyun-image.oss-cn-beijing.aliyuncs.com/ginger_coverage_1.0.0.png)

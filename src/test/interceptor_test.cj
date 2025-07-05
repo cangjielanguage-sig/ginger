@@ -1,6 +1,6 @@
 package ginger.test
 
-import net.http.*
+import stdx.net.http.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.io.*
