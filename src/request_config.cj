@@ -2,7 +2,6 @@ package ginger
 
 import stdx.net.http.*
 import std.collection.*
-import std.time.*
 
 public class RequestConfig {
     public static const DEFAULT_TIMEOUT: Int64 = 60

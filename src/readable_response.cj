@@ -3,7 +3,6 @@ package ginger
 public import stdx.net.http.HttpResponse
 public import stdx.net.http.HttpResponseBuilder
 import std.io.*
-import std.collection.*
 import stdx.encoding.json.*
 import stdx.serialization.serialization.*
 
