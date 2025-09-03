@@ -4,8 +4,6 @@ import stdx.net.http.*
 import std.unittest.*
 import std.unittest.testmacro.*
 import std.io.*
-import std.time.*
-import std.sync.*
 import ginger.default.*
 import ginger.*
 
