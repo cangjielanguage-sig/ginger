@@ -41,25 +41,26 @@ public class Ginger {
     }
 
     private func processBody(httpHeaders: HttpHeaders, requestBuilder: HttpRequestBuilder, requestBody: RequestBody): Unit {
+        let types = httpHeaders.get("content-type") |> collectArray 
         match (requestBody) {
             case Str(v) =>
                 requestBuilder.body(v)
-                if (!(httpHeaders.get("content-type") |> collectHashSet).contains("text/plain")) {
+                if (types.isEmpty() && !(httpHeaders.get("content-type") |> collectHashSet).contains("text/plain")) {
                     httpHeaders.add("Content-Type", "text/plain")
                 }
             case Bytes(v) =>
                 requestBuilder.body(v)
-                if (!(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
+                if (types.isEmpty() && !(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
                     httpHeaders.add("Content-Type", "application/octet-stream")
                 }
             case Model(v) =>
                 requestBuilder.body(v.toJson().toJsonString())
-                if (!(httpHeaders.get("content-type") |> collectHashSet).contains("application/json;charset=utf-8")) {
+                if (types.isEmpty() && !(httpHeaders.get("content-type") |> collectHashSet).contains("application/json;charset=utf-8")) {
                     httpHeaders.add("Content-Type", "application/json;charset=utf-8")
                 }
             case Stream(v, l) =>
                 requestBuilder.body(v)
-                if (!(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
+                if (types.isEmpty() && !(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
                     httpHeaders.add("Content-Type", "application/octet-stream")
                 }
                 if (!(httpHeaders.get("Content-Length") |> collectHashSet).contains(l.toString())) {
@@ -67,7 +68,7 @@ public class Ginger {
                 }
             case Chunked(v) =>
                 requestBuilder.body(v)
-                if (!(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
+                if (types.isEmpty() && !(httpHeaders.get("content-type") |> collectHashSet).contains("application/octet-stream")) {
                     httpHeaders.add("Content-Type", "application/octet-stream")
                 }
                 if (!(httpHeaders.get("Transfer-Encoding") |> collectHashSet).contains("chunked")) {
