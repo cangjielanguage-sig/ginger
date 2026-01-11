@@ -3,8 +3,6 @@ package ginger.test
 import stdx.net.http.*
 import std.unittest.*
 import std.unittest.testmacro.*
-import std.sync.*
-import std.time.*
 import std.io.*
 import ginger.*
 
