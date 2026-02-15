@@ -122,6 +122,22 @@ public class Ginger {
         request(config: config.setMethod("OPTIONS").setUrl(url))
     }
 
+    public func patch(url: String, body!: ?RequestBody = None, config!: RequestConfig = RequestConfig()): HttpResponse {
+        if (!url.isEmpty() && !config.url.isEmpty()) {
+            throw IllegalArgumentException(ParamConflictMessage)
+        }
+
+        return request(body: body, config: config.setMethod("PATCH").setUrl(url))
+    }
+
+    public func head(url: String, config!: RequestConfig = RequestConfig()): HttpResponse {
+        if (!url.isEmpty() && !config.url.isEmpty()) {
+            throw IllegalArgumentException(ParamConflictMessage)
+        }
+
+        return request(config: config.setMethod("HEAD").setUrl(url))
+    }
+
     public func addInterceptors(interceptors: Array<(GingerContext) -> Unit>): Unit {
         interceptorChain.add(all: interceptors)
     }
