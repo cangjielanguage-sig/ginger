@@ -2,6 +2,7 @@ package ginger
 
 import stdx.net.http.*
 import stdx.net.tls.*
+import stdx.net.tls.common.*
 import std.collection.*
 import stdx.serialization.serialization.*
 import stdx.encoding.json.*

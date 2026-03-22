@@ -2,13 +2,6 @@
 <h1>Ginger</h1>
 </div>
 
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v1.0.3-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-</p>
-
 ## 介绍
 
 Ginger是一个轻量级的http客户端，支持多种请求配置，及使用函数方式注册拦截器链。
@@ -71,7 +64,7 @@ Ginger是一个轻量级的http客户端，支持多种请求配置，及使用�
 
 ```shell
 [dependencies]
-  ginger = { git = "https://gitcode.com/Cangjie-SIG/ginger.git" }
+  ginger = { git = "https://gitcode.com/Cangjie-SIG/ginger.git", branch = "1.0.0" }
 ```
 
 ### 编译构建
