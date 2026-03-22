@@ -1,7 +1,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "1.0.3"
+  cjc-version = "1.1.0"
   compile-option = ""
   description = "nothing here"
   link-option = ""
@@ -9,7 +9,7 @@
   output-type = "static"
   src-dir = ""
   target-dir = ""
-  version = "1.0.0"
+  version = "1.1.0"
   package-configuration = {}
 
 [target]
@@ -24,7 +24,7 @@
   [target.x86_64-unknown-windows-gnu]
     compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
     [target.x86_64-unknown-windows-gnu.bin-dependencies]
-      path-option = [ "${X86_64_LIBS}", "${X86_64_MACRO_LIBS}", "${CANGJIE_STDX_PATH}/windows_x86_64_llvm/dynamic/stdx" ]
+      path-option = [ "${X86_64_LIBS}", "${X86_64_MACRO_LIBS}", "${CANGJIE_STDX_PATH}/windows_x86_64_llvm/static/stdx" ]
   [target.x86_64-unknown-linux-gnu]
     compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
     [target.x86_64-unknown-linux-gnu.bin-dependencies]
@@ -33,10 +33,10 @@
     compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
     [target.aarch64-apple-darwin.bin-dependencies]
       path-option = ["${CANGJIE_STDX_PATH}/darwin_aarch64_llvm/static/stdx"]
-  # [target.x86_64-w64-mingw32]
-  #   compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
-  #   [target.x86_64-w64-mingw32.bin-dependencies]
-  #     path-option = [ "${CANGJIE_STDX_PATH}/windows_x86_64_llvm/dynamic/stdx" ]
+  [target.x86_64-w64-mingw32]
+    compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -lcrypt32"
+    [target.x86_64-w64-mingw32.bin-dependencies]
+      path-option = [ "${CANGJIE_STDX_PATH}/windows_x86_64_llvm/static/stdx" ]
   [target.aarch64-unknown-linux-gnu]
     compile-option = "-Woff unused --diagnostic-format=noColor -Woff deprecated -ldl"
     [target.aarch64-unknown-linux-gnu.bin-dependencies]
