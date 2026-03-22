@@ -138,6 +138,9 @@ let str = response.readString()
 // 读取为字节数组
 let bytes = response.readBytes()
 
-// 读取为指定类型
+// 读取为 DataModel（中间表示）
+let dm = response.readDataModel()
+
+// 读取为指定类型（需实现 Serializable）
 let user = response.readAs<User>()
 ```
