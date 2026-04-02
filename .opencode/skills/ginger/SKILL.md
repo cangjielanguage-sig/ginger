@@ -13,14 +13,15 @@ Ginger是仓颉语言的轻量级HTTP客户端，支持多种HTTP请求方法和
 
 ```toml
 [dependencies]
-  "ginger" = "1.1.0"
+  "ginger" = "[latest_version]"
 ```
 
-运行构建命令：
+使用 `list_cjpkg_version` 技能获取最新版本。
+
+运行更新命令：
 
 ```bash
 cjpm update
-cjpm build
 ```
 
 ## 基本使用
