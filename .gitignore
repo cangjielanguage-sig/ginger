@@ -11,3 +11,4 @@ reports/
 *.gcda
 .arts/
 output/
+gitcode_mcp.log
